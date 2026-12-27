@@ -2,6 +2,29 @@
 
 Katalog film dan serial berbahasa Indonesia dengan tampilan responsif dan animasi interaktif, dibangun dengan Next.js.
 
+## Tangkapan layar
+
+![Beranda dengan banner dan Top 10](docs/tangkapan-layar/beranda.jpg)
+
+| Rak per layanan | Halaman Film |
+|---|---|
+| ![Rak Trending, Netflix, dan Disney Plus](docs/tangkapan-layar/rak-layanan.jpg) | ![Kisi poster dengan filter](docs/tangkapan-layar/film.jpg) |
+
+| Detail film | Trailer, pemeran, dan judul serupa |
+|---|---|
+| ![Detail film dengan sinopsis](docs/tangkapan-layar/detail.jpg) | ![Daftar pemeran dan judul serupa](docs/tangkapan-layar/pemeran.jpg) |
+
+![Halaman Kategori](docs/tangkapan-layar/kategori.jpg)
+
+### Tampilan ponsel
+
+<p>
+  <img src="docs/tangkapan-layar/ponsel-beranda.jpg" alt="Beranda di ponsel" width="270">
+  <img src="docs/tangkapan-layar/ponsel-film.jpg" alt="Halaman Film di ponsel" width="270">
+</p>
+
+Poster, foto, dan trailer pada gambar adalah milik pemegang hak masing-masing.
+
 ## Fitur
 
 - **Beranda** dengan banner berganti (efek transisi cair), Top 10 model accordion, dan rak per layanan streaming
