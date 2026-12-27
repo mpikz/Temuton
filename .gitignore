@@ -1,0 +1,12 @@
+node_modules/
+.data/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+
+# pengaturan lokal alat bantu
+.claude/

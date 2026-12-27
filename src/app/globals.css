@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-latar: #000000;
+  --color-tint: #111113;
+  --color-tombol: rgb(254 255 252 / 0.12);
+  --color-aktif: #8116e0;
+  --color-teks: #fefffc;
+  --color-teks-2: #adaea9;
+  /* Kuning: tombol utama, peringkat, centang, status, progres. Ungu (aktif): sorot dan pilihan. */
+  --color-aksen: #d0ff00;
+  --color-usia: #e8c79a;
+  --color-usia-latar: rgb(0 0 0 / 0.4);
+
+  --radius-kartu: 8px;
+
+  --text-hero: 2.25rem;
+  --text-hero--line-height: 1.05;
+  --text-hero--font-weight: 800;
+  --text-deskripsi: 1.125rem;
+  --text-deskripsi--line-height: 1.55;
+  --text-rak: 1.25rem;
+  --text-rak--line-height: 1.4;
+  --text-rak--font-weight: 600;
+  --text-aksi: 1rem;
+  --text-aksi--line-height: 1.25;
+  --text-aksi--font-weight: 600;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Ukuran tata letak per perangkat: ponsel, tablet (≥768), desktop (≥1024). */
+:root {
+  color-scheme: dark;
+  --lebar-menu: 0px;
+  --lebar-poster: 128px;
+  --jarak-kartu: 12px;
+  /* Accordion Top 10. */
+  --tinggi-top: 160px;
+  --lebar-top-tutup: 72px;
+  --tinggi-hero: auto;
+  --tepi: 16px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --lebar-menu: 72px;
+    --lebar-poster: 160px;
+    --jarak-kartu: 16px;
+    --tinggi-top: 190px;
+    --lebar-top-tutup: 96px;
+    --tinggi-hero: 70vh;
+    --tepi: 24px;
+    --text-hero: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --lebar-menu: 88px;
+    --lebar-poster: 200px;
+    --jarak-kartu: 24px;
+    --tinggi-top: 240px;
+    --lebar-top-tutup: 116px;
+    --tinggi-hero: 85vh;
+    /* Teks hero mulai 108px dari kiri: 88px menu + 20px. */
+    --tepi: 20px;
+    --text-hero: clamp(3.5rem, 4.4vw, 4rem);
+  }
+}
+
+@layer base {
+  body {
+    background: var(--color-latar);
+    color: var(--color-teks);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teks);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Umpan balik tekan. Admin dan pemutar (data-polos) dikecualikan. */
+@media (prefers-reduced-motion: no-preference) {
+  button:not(:disabled):not([data-polos] *) {
+    transition: scale 0.2s;
+  }
+
+  button:not(:disabled):not([data-polos] *):active {
+    scale: 0.94;
+  }
+}
+
+/*
+ * Sembunyikan teks hero sebelum GSAP mengambil alih agar tidak berkedip.
+ * Bila skrip gagal dimuat, animasi CSS menampilkannya kembali setelah 2 detik.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-masuk] {
+    opacity: 0;
+    animation: tampilkan 0s 2s forwards;
+  }
+}
+
+@keyframes tampilkan {
+  to {
+    opacity: 1;
+  }
+}
