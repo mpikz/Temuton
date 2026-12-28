@@ -1,6 +1,6 @@
 "use client";
 
-import { Info, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { Info, Pause, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -15,7 +15,6 @@ import { Magnet } from "@/components/aksi/Magnet";
 import { belumRilis, formatTanggal } from "@/lib/tanggal";
 import type { Tombol } from "@/lib/tombol";
 import { cairUntuk } from "./cair";
-import { TrailerYoutube } from "./TrailerYoutube";
 
 const LAMA_TAYANG = 8;
 
@@ -27,20 +26,14 @@ export function Hero({ daftar }: { daftar: FilmHero[] }) {
   const [index, setIndex] = useState(0);
   const [dilihat, setDilihat] = useState<number[]>([0]);
   const [dijeda, setDijeda] = useState(false);
-  const [suara, setSuara] = useState(false);
   const [tersembunyi, setTersembunyi] = useState(false);
-  const [trailerTampil, setTrailerTampil] = useState(false);
   const reduksi = useMediaQuery(MEDIA.reduksi);
 
-  const aktif = daftar[index];
-  const berhenti = dijeda || suara || tersembunyi || modal;
-  const pakaiTrailer = !reduksi && !!aktif.trailerYoutube;
+  const berhenti = dijeda || tersembunyi || modal;
 
   const pindah = (tujuan: number) => {
     if (tujuan === index) return;
     setIndex(tujuan);
-    setSuara(false);
-    setTrailerTampil(false);
     setDilihat((d) => (d.includes(tujuan) ? d : [...d, tujuan]));
   };
 
@@ -220,22 +213,6 @@ export function Hero({ daftar }: { daftar: FilmHero[] }) {
           <div className="absolute -inset-px hidden bg-gradient-to-r from-latar via-latar/80 to-latar/10 lg:block" />
           <div className="absolute -inset-x-px -bottom-px h-1/2 bg-gradient-to-t from-latar to-transparent" />
         </div>
-
-        <div className="absolute inset-0 lg:relative lg:inset-auto lg:aspect-video lg:min-h-[270px] lg:w-full lg:min-w-[480px]">
-          {pakaiTrailer && (
-            <TrailerYoutube
-              key={aktif.id}
-              videoId={aktif.trailerYoutube!}
-              judul={aktif.judul}
-              jalan={!dijeda && !tersembunyi && !modal}
-              suara={suara}
-              onTampil={(t) => {
-                setTrailerTampil(t);
-                if (!t) setSuara(false);
-              }}
-            />
-          )}
-        </div>
       </div>
 
       <div className="px-(--tepi) pt-4 md:pt-6 lg:order-1 lg:p-0">
@@ -320,16 +297,6 @@ export function Hero({ daftar }: { daftar: FilmHero[] }) {
               className={tombolKontrol}
             >
               {dijeda ? <Play aria-hidden size={20} /> : <Pause aria-hidden size={20} />}
-            </button>
-          )}
-          {pakaiTrailer && trailerTampil && (
-            <button
-              type="button"
-              onClick={() => setSuara((s) => !s)}
-              aria-label={suara ? "Matikan suara trailer" : "Nyalakan suara trailer"}
-              className={tombolKontrol}
-            >
-              {suara ? <Volume2 aria-hidden size={20} /> : <VolumeX aria-hidden size={20} />}
             </button>
           )}
         </div>

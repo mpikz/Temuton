@@ -98,7 +98,7 @@ const UMUR_MEMO = 20_000;
 
 /**
  * Urutan "populer" versi lokal. film.db memuat banyak entri 2026+ berating 10.0
- * yang belum lengkap, jadi film yang sudah tayang, berdurasi panjang,
+ * yang belum punya sumber stream, jadi film yang sudah tayang, berdurasi panjang,
  * dan berating wajar (bukan short/trailer) diutamakan lebih dulu.
  */
 function peringkat(b: BarisFilm): number {
@@ -385,4 +385,29 @@ export async function ambilAnime(): Promise<Judul[]> {
 
 export async function ambilKDrama(): Promise<Judul[]> {
   return [];
+}
+
+export async function ambilKMovie(): Promise<Judul[]> {
+  return [];
+}
+
+export async function ambilJDrama(): Promise<Judul[]> {
+  return [];
+}
+
+export async function ambilCDrama(): Promise<Judul[]> {
+  return [];
+}
+
+export async function ambilPinoyMovie(): Promise<Judul[]> {
+  return [];
+}
+
+/** Rak "Bisa ditonton di sini": film teratas yang stream-nya disiapkan oleh backend lokal. */
+export async function ambilUntukDitonton(batas = 12): Promise<Judul[]> {
+  const semua = await ambilSemua();
+  return semua
+    .filter((b) => b.backdrop)
+    .slice(0, batas)
+    .map(keJudulLokal);
 }

@@ -1,7 +1,7 @@
 import "server-only";
 import { hariIni } from "@/lib/tanggal";
 import { adaSupabase, db } from "@/lib/supabase/layanan";
-import { ambilDetail } from "@/lib/tmdb/queries";
+import { ambilDetail, ambilJudulLokal } from "@/lib/tmdb/queries";
 import type { Jenis, Judul } from "@/lib/tmdb/types";
 import { UUID } from "@/lib/video/jalur";
 
@@ -52,6 +52,8 @@ export async function wilayahIzin(videoId: string): Promise<string[]> {
 /** Judul dengan izin putar aktif, untuk rak "Bisa ditonton di sini". */
 export async function ambilJudulBerizin(): Promise<Judul[]> {
   const daftar = await tayang();
+  // Mode katalog lokal (tanpa Supabase): semua film di film.db bisa diputar lewat stream backend.
+  if (!daftar.length) return ambilJudulLokal(12);
   const unik = new Map(daftar.map((v) => [`${v.jenis}-${v.tmdb_id}`, v]));
   const hasil = await Promise.allSettled([...unik.values()].map((v) => ambilDetail(v.jenis, v.tmdb_id)));
   return hasil.flatMap((h) => (h.status === "fulfilled" && h.value.backdrop ? [h.value] : []));

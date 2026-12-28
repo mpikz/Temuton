@@ -105,3 +105,5 @@ parallax, stagger; ganti fade maks 0,2 dtk. LCP < 2,5 dtk di ponsel.
 ## Larangan
 Jangan mengambil/menyematkan video dari situs bajakan. Jangan meniru logo, nama, atau aset merek
 layanan streaming lain sebagai identitas; logo layanan hanya untuk menunjukkan ketersediaan.
+
+> Revisi 2026-12-28: logo footer memakai mask conic-gradient beranimasi pada lengkungnya (pengecualian dari aturan hanya transform/opacity).

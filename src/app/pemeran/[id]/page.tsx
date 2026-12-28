@@ -1,4 +1,5 @@
 import { Muncul } from "@/components/Muncul";
+import { TombolKembali } from "@/components/TombolKembali";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { GridKartu } from "@/components/jelajah/GridKartu";
@@ -17,13 +18,14 @@ export default async function Halaman({ params }: { params: Promise<{ id: string
   }
   return (
     <div className="space-y-6 px-(--tepi) py-6">
+      <TombolKembali />
       <div className="flex items-center gap-4">
         {p.foto && (
-          <span data-tujuan className="block size-24 shrink-0 overflow-hidden rounded-full">
-            <Image src={gambarTmdb(p.foto, "w185")} alt="" width={96} height={96} loading="eager" className="size-full object-cover" />
+          <span data-tujuan className="relative block aspect-2/3 w-20 shrink-0 overflow-hidden rounded-kartu ring-2 ring-aktif md:w-28">
+            <Image src={gambarTmdb(p.foto, "w500")} alt="" fill sizes="(min-width: 768px) 112px, 80px" loading="eager" className="object-cover" />
           </span>
         )}
-        <Muncul arah="kiri"><h1 className="text-hero">{p.nama}</h1></Muncul>
+        <Muncul arah="kiri"><h1 className="text-2xl font-bold md:text-4xl">{p.nama}</h1></Muncul>
       </div>
       {p.karya.length ? <GridKartu daftar={p.karya} /> : <Pesan judul="Belum ada karya yang tercatat" />}
     </div>

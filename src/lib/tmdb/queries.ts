@@ -36,6 +36,18 @@ export const ambilAnime: typeof tmdb.ambilAnime = (...a) => (pakaiTmdb() ? tmdb.
 export const ambilKDrama: typeof tmdb.ambilKDrama = (...a) =>
   pakaiTmdb() ? tmdb.ambilKDrama(...a) : lokal.ambilKDrama(...a);
 
+export const ambilKMovie: typeof tmdb.ambilKMovie = (...a) =>
+  pakaiTmdb() ? tmdb.ambilKMovie(...a) : lokal.ambilKMovie(...a);
+
+export const ambilJDrama: typeof tmdb.ambilJDrama = (...a) =>
+  pakaiTmdb() ? tmdb.ambilJDrama(...a) : lokal.ambilJDrama(...a);
+
+export const ambilCDrama: typeof tmdb.ambilCDrama = (...a) =>
+  pakaiTmdb() ? tmdb.ambilCDrama(...a) : lokal.ambilCDrama(...a);
+
+export const ambilPinoyMovie: typeof tmdb.ambilPinoyMovie = (...a) =>
+  pakaiTmdb() ? tmdb.ambilPinoyMovie(...a) : lokal.ambilPinoyMovie(...a);
+
 export const ambilLayanan: typeof tmdb.ambilLayanan = (...a) =>
   pakaiTmdb() ? tmdb.ambilLayanan(...a) : lokal.ambilLayanan(...a);
 
@@ -43,6 +55,11 @@ export const ambilDetail: typeof tmdb.ambilDetail = (...a) => (pakaiTmdb() ? tmd
 
 export const ambilEpisode: typeof tmdb.ambilEpisode = (...a) =>
   pakaiTmdb() ? tmdb.ambilEpisode(...a) : lokal.ambilEpisode(...a);
+
+/** Hanya bermakna di mode lokal; mode TMDB memakai video berizin di Supabase. */
+export async function ambilJudulLokal(batas = 12): Promise<Judul[]> {
+  return pakaiTmdb() ? [] : lokal.ambilUntukDitonton(batas);
+}
 
 /** Jumlah kartu per halaman daftar. 60 habis dibagi 2–6, jadi baris terakhir kisi penuh. */
 export const PER_HALAMAN = 60;

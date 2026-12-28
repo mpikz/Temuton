@@ -1,7 +1,8 @@
 "use client";
 
-import { ArrowDownUp, LayoutList, Rows3 } from "lucide-react";
+import { ArrowDownUp, LayoutList, Play, Rows3 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { Pilihan } from "@/components/Pilihan";
 import { Flip, gsap, useGSAP } from "@/lib/gsap/gsap";
@@ -10,9 +11,9 @@ import { formatDurasi, formatTanggal } from "@/lib/tanggal";
 import { gambarTmdb } from "@/lib/tmdb/image";
 import type { Episode, Musim } from "@/lib/tmdb/types";
 
-type Props = { idSerial: number; musim: Musim[]; awal: Episode[] | null };
+type Props = { idSerial: number; musim: Musim[]; awal: Episode[] | null; backdrop?: string | null };
 
-export function DaftarEpisode({ idSerial, musim, awal }: Props) {
+export function DaftarEpisode({ idSerial, musim, awal, backdrop }: Props) {
   const scope = useRef<HTMLElement>(null);
   const [nomor, setNomor] = useState(musim[0].nomor);
   const [episode, setEpisode] = useState<Episode[] | null>(awal);
@@ -119,27 +120,46 @@ export function DaftarEpisode({ idSerial, musim, awal }: Props) {
         <p role="status" className="text-teks-2">{q ? "Tidak ada episode yang cocok." : "Belum ada episode."}</p>
       )}
 
-      <ol className="max-w-4xl space-y-2">
+      <ol className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         {tampil.map((e) => (
-          <li key={`${nomor}-${e.nomor}`} data-episode data-flip-id={`${nomor}-${e.nomor}`} className="flex gap-4 rounded-kartu bg-tint p-3">
-            {!ringkas && (
-              <div className="relative aspect-video w-28 shrink-0 self-start overflow-hidden rounded-kartu bg-tombol md:w-48">
-                {e.gambar && <Image src={gambarTmdb(e.gambar, "w300")} alt="" fill sizes="(min-width: 768px) 192px, 112px" className="object-cover" />}
-              </div>
-            )}
-            <div className="min-w-0">
-              <h3 className="text-aksi">
-                {e.nomor}. {e.nama}
-              </h3>
+          <li key={`${nomor}-${e.nomor}`} data-episode data-flip-id={`${nomor}-${e.nomor}`}>
+            <Link
+              href={`/tonton/serial-${idSerial}-${nomor}-${e.nomor}`}
+              className="group flex h-full gap-4 rounded-kartu bg-tint p-3 transition-colors hover:bg-tombol"
+            >
               {!ringkas && (
-                <>
-                  <p className="text-sm text-teks-2">
-                    {[e.tanggalTayang && formatTanggal(e.tanggalTayang), e.durasi && formatDurasi(e.durasi)].filter(Boolean).join(" · ")}
-                  </p>
-                  <p className="mt-1 line-clamp-2 text-sm text-teks-2">{e.sinopsis}</p>
-                </>
+                <div className="relative aspect-video w-28 shrink-0 self-start overflow-hidden rounded-kartu bg-tombol md:w-48">
+                  {(e.gambar || backdrop) && (
+                    <Image
+                      src={gambarTmdb((e.gambar || backdrop)!, "w300")}
+                      alt=""
+                      fill
+                      sizes="(min-width: 768px) 192px, 112px"
+                      className={`object-cover ${e.gambar ? "" : "opacity-75"}`}
+                    />
+                  )}
+                  <span
+                    aria-hidden
+                    className="absolute inset-0 grid place-content-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100"
+                  >
+                    <Play size={28} className="fill-white text-white" />
+                  </span>
+                </div>
               )}
-            </div>
+              <div className="min-w-0">
+                <h3 className="text-aksi group-hover:text-aksen">
+                  {e.nomor}. {e.nama}
+                </h3>
+                {!ringkas && (
+                  <>
+                    <p className="text-sm text-teks-2">
+                      {[e.tanggalTayang && formatTanggal(e.tanggalTayang), e.durasi && formatDurasi(e.durasi)].filter(Boolean).join(" · ")}
+                    </p>
+                    <p className="mt-1 line-clamp-2 text-sm text-teks-2">{e.sinopsis}</p>
+                  </>
+                )}
+              </div>
+            </Link>
           </li>
         ))}
       </ol>

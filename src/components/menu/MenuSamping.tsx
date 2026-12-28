@@ -18,10 +18,62 @@ const MENU = [
 
 const LEBAR_LEBAR = 220;
 
+/** Tiap ikon punya gerakan sendiri yang sesuai bendanya. Hanya isi SVG yang digerakkan. */
+const GERAK_IKON: Record<string, (svg: SVGSVGElement) => void> = {
+  // Kaca pembesar berkeliling seperti sedang mencari.
+  "/cari": (svg) =>
+    void gsap
+      .timeline()
+      .to(svg, { keyframes: { x: [0, 4, 0, -4, 0], y: [0, -3, -5, -3, 0] }, duration: 0.7, ease: "sine.inOut" })
+      .fromTo(svg, { rotation: -20 }, { rotation: 0, duration: 0.6, ease: "elastic.out(1, 0.4)" }),
+  // Rumah melompat, mendarat, lalu pintunya terbuka.
+  "/": (svg) =>
+    void gsap
+      .timeline()
+      .to(svg, { scaleX: 1.2, scaleY: 0.75, duration: 0.12, transformOrigin: "50% 100%" })
+      .to(svg, { y: -10, scaleX: 0.9, scaleY: 1.15, duration: 0.22, ease: "power2.out" })
+      .to(svg, { y: 0, scaleX: 1, scaleY: 1, duration: 0.5, ease: "bounce.out" })
+      .fromTo(svg.children[0], { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.45, ease: "back.out(3)" }, 0.45),
+  // Tutup papan adegan terbuka lalu "cekrek". Bentuk ke-3 adalah badannya.
+  "/film": (svg) => {
+    const tutup = [0, 1, 3].map((i) => svg.children[i]);
+    gsap
+      .timeline()
+      .to(tutup, { rotation: -28, svgOrigin: "3 11", duration: 0.28, ease: "power2.out" })
+      .to(tutup, { rotation: 0, svgOrigin: "3 11", duration: 0.14, ease: "power4.in" })
+      .to(svg, { y: 3, duration: 0.07, yoyo: true, repeat: 1 });
+  },
+  // TV menyala: antena bergoyang, layar membuka dari garis tipis.
+  "/serial": (svg) =>
+    void gsap
+      .timeline()
+      .fromTo(svg.children[1], { scaleY: 0.08, transformOrigin: "50% 50%" }, { scaleY: 1, duration: 0.5, ease: "back.out(2.5)" })
+      .fromTo(svg.children[0], { rotation: -30, transformOrigin: "50% 100%" }, { rotation: 0, duration: 0.8, ease: "elastic.out(1, 0.3)" }, 0.1),
+  // Empat kotak muncul bergiliran sambil berputar.
+  "/kategori": (svg) =>
+    void gsap.fromTo(
+      svg.children,
+      { scale: 0, rotation: -90, transformOrigin: "50% 50%" },
+      { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.5)", stagger: 0.09 },
+    ),
+  // Penanda buku jatuh ke tempatnya dan terisi sebentar.
+  "/daftar-saya": (svg) =>
+    void gsap
+      .timeline()
+      .fromTo(svg, { y: -14, scaleY: 1.25 }, { y: 0, scaleY: 1, duration: 0.6, ease: "bounce.out" })
+      .fromTo(svg, { fill: "currentColor", fillOpacity: 1 }, { fillOpacity: 0, duration: 0.6, ease: "power1.in" }, 0.45)
+      .set(svg, { clearProps: "fill,fillOpacity" }),
+};
+
 /** Menu samping melayang (≥768px) yang menjadi bilah bawah di ponsel. */
 export function MenuSamping() {
-  const scope = useRef<HTMLElement>(null);
   const path = usePathname();
+  if (path.startsWith("/tonton")) return null;
+  return <IsiMenuSamping path={path} />;
+}
+
+function IsiMenuSamping({ path }: { path: string }) {
+  const scope = useRef<HTMLElement>(null);
 
   const { contextSafe } = useGSAP({ scope });
 
@@ -54,6 +106,19 @@ export function MenuSamping() {
   });
 
   useGSAP(() => letakkan(true), { scope, dependencies: [path] });
+
+  // Saat menu dipencet: ikonnya beraksi dan cincin memancar dari kotaknya.
+  const pencet = contextSafe((href: string, tautan: HTMLElement) => {
+    if (window.matchMedia(MEDIA.reduksi).matches) return;
+    const svg = tautan.querySelector("svg");
+    if (!svg || gsap.isTweening([svg, ...svg.children])) return;
+    GERAK_IKON[href]?.(svg);
+    gsap.fromTo(
+      tautan.querySelector("[data-riak]"),
+      { scale: 0.7, opacity: 0.9 },
+      { scale: 1.7, opacity: 0, duration: 0.6, ease: "power2.out", overwrite: true },
+    );
+  });
 
   useEffect(() => {
     const ulang = () => letakkan(false);
@@ -108,13 +173,15 @@ export function MenuSamping() {
               <Link
                 href={href}
                 aria-current={aktif ? "page" : undefined}
+                onClick={(e) => pencet(href, e.currentTarget)}
                 className="group flex flex-col items-center gap-1 py-2 -outline-offset-2 md:flex-row md:gap-4 md:py-0"
               >
                 <span
                   data-ikon
-                  className={`grid size-9 shrink-0 place-content-center rounded-kartu md:size-12 ${aktif ? "" : "text-teks-2 group-hover:bg-tombol group-hover:text-teks"}`}
+                  className={`relative grid size-9 shrink-0 place-content-center rounded-kartu md:size-12 ${aktif ? "" : "text-teks-2 group-hover:bg-tombol group-hover:text-teks"}`}
                 >
-                  <Ikon aria-hidden size={22} strokeWidth={1.75} />
+                  <span data-riak aria-hidden className="pointer-events-none absolute inset-0 rounded-kartu border-2 border-aksen opacity-0" />
+                  <Ikon aria-hidden size={22} strokeWidth={1.75} className="overflow-visible" />
                 </span>
                 <span data-label className="text-[11px] whitespace-nowrap md:text-aksi md:opacity-0">
                   {label}

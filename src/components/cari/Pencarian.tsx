@@ -167,7 +167,7 @@ export function Pencarian({ awal, trending, genre }: Props) {
 
   return (
     <div ref={scope} className="space-y-8">
-      <div className="mx-auto max-w-3xl space-y-4 text-center">
+      <div className="mx-auto max-w-3xl space-y-4 text-center max-md:pt-10">
         <h1 data-kepala className="text-hero">
           Mau nonton <span className="text-aksen">apa?</span>
         </h1>

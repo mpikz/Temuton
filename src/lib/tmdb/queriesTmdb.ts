@@ -102,7 +102,13 @@ export function ambilFilmIndonesia(): Promise<Judul[]> {
 }
 
 export async function ambilAnime(): Promise<Judul[]> {
-  const params = { with_genres: 16, with_original_language: "ja", sort_by: "popularity.desc" };
+  const params = {
+    with_genres: 16,
+    without_genres: "10762",
+    with_original_language: "ja",
+    "vote_count.gte": 50,
+    sort_by: "popularity.desc",
+  };
   const [serial, film] = await Promise.all([
     daftar("/discover/tv", "serial", params),
     daftar("/discover/movie", "film", params),
@@ -115,6 +121,41 @@ export function ambilKDrama(): Promise<Judul[]> {
     with_origin_country: "KR",
     with_original_language: "ko",
     with_genres: 18,
+    sort_by: "popularity.desc",
+  });
+}
+
+export function ambilKMovie(): Promise<Judul[]> {
+  return daftar("/discover/movie", "film", {
+    with_origin_country: "KR",
+    with_original_language: "ko",
+    sort_by: "popularity.desc",
+  });
+}
+
+export function ambilJDrama(): Promise<Judul[]> {
+  return daftar("/discover/tv", "serial", {
+    with_origin_country: "JP",
+    with_original_language: "ja",
+    with_genres: 18,
+    without_genres: "16",
+    sort_by: "popularity.desc",
+  });
+}
+
+export function ambilCDrama(): Promise<Judul[]> {
+  return daftar("/discover/tv", "serial", {
+    with_origin_country: "CN",
+    with_original_language: "zh",
+    with_genres: 18,
+    without_genres: "16",
+    sort_by: "popularity.desc",
+  });
+}
+
+export function ambilPinoyMovie(): Promise<Judul[]> {
+  return daftar("/discover/movie", "film", {
+    with_origin_country: "PH",
     sort_by: "popularity.desc",
   });
 }
@@ -167,7 +208,7 @@ export async function ambilEpisode(idSerial: number, nomorMusim: number): Promis
   const utama = await tmdb<{ episodes: MentahEpisode[] }>(path);
   // TMDB memberi nama generik ("Episode 3") bila belum diterjemahkan.
   const generik = (e: MentahEpisode) => !e.name || /^Episode \d+$/i.test(e.name);
-  const cadangan = utama.episodes.some((e) => !e.overview || generik(e))
+  const cadangan = utama.episodes.some((e) => !e.overview || !e.still_path || generik(e))
     ? await tmdb<{ episodes: MentahEpisode[] }>(path, { bahasa: "en-US" }).catch(() => null)
     : null;
   const peta = new Map(cadangan?.episodes.map((e) => [e.episode_number, e]));
@@ -178,7 +219,7 @@ export async function ambilEpisode(idSerial: number, nomorMusim: number): Promis
       nomor: e.episode_number,
       nama: (generik(e) && en?.name) || e.name,
       sinopsis: e.overview || en?.overview || "",
-      gambar: e.still_path,
+      gambar: e.still_path || en?.still_path || null,
       tanggalTayang: e.air_date,
       durasi: e.runtime,
     };

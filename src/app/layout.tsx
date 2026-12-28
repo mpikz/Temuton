@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import Image from "next/image";
+import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Melebar } from "@/components/Melebar";
 import { MenuSamping } from "@/components/menu/MenuSamping";
@@ -12,7 +14,7 @@ export const metadata: Metadata = {
   description: "Katalog film dan serial: temukan di mana menontonnya secara legal di Indonesia.",
 };
 
-export const viewport: Viewport = { themeColor: "#000000" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#000000" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -29,6 +31,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <MenuSamping />
         <Melebar />
+        <Link href="/" className="absolute top-3 right-(--tepi) z-20 rounded-kartu md:top-5">
+          <Image src="/logo-temuton.png" alt="Temuton, ke Beranda" width={900} height={230} sizes="(min-width: 768px) 176px, 112px" className="h-auto w-28 md:w-44" priority />
+        </Link>
         <main id="konten" className="min-h-dvh md:pl-(--lebar-menu)">
           {children}
         </main>

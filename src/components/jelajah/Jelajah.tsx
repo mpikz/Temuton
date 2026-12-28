@@ -1,5 +1,4 @@
 import { Muncul } from "@/components/Muncul";
-import Link from "next/link";
 import { Pesan, PesanGalat } from "@/components/Pesan";
 import { bacaFilter, MIN_SUARA, parameterTmdb } from "@/lib/jelajah";
 import { hariIni } from "@/lib/tanggal";
@@ -7,6 +6,7 @@ import { ambilGenre, ambilJelajahBanyak, ambilLayanan } from "@/lib/tmdb/queries
 import type { Jenis } from "@/lib/tmdb/types";
 import { FilterJelajah } from "./Filter";
 import { GridKartu } from "./GridKartu";
+import { Halaman } from "./Halaman";
 
 type Props = { judul: string; kueri: Record<string, string | string[] | undefined>; jenis?: Jenis };
 
@@ -18,12 +18,7 @@ export async function Jelajah({ judul, kueri, jenis }: Props) {
     ambilLayanan(),
   ]);
 
-  const tautan = (halaman: number) => {
-    const q = new URLSearchParams(Object.entries(kueri).filter((e): e is [string, string] => typeof e[1] === "string"));
-    q.set("halaman", String(halaman));
-    return `?${q}`;
-  };
-  const tombolHalaman = "rounded-kartu bg-tombol px-5 py-3 text-aksi hover:bg-aktif";
+  const parameter = new URLSearchParams(Object.entries(kueri).filter((e): e is [string, string] => typeof e[1] === "string"));
 
   return (
     <div className="space-y-6 px-(--tepi) py-6">
@@ -44,21 +39,7 @@ export async function Jelajah({ judul, kueri, jenis }: Props) {
       ) : (
         <>
           <GridKartu daftar={hasil.value.hasil} kelompok={JSON.stringify({ ...filter, halaman: 0 })} halaman={filter.halaman} />
-          <nav aria-label="Halaman hasil" className="flex items-center justify-center gap-4">
-            {filter.halaman > 1 && (
-              <Link href={tautan(filter.halaman - 1)} scroll={false} className={tombolHalaman}>
-                Sebelumnya
-              </Link>
-            )}
-            <span className="text-sm text-teks-2">
-              Halaman {filter.halaman} dari {hasil.value.totalHalaman}
-            </span>
-            {filter.halaman < hasil.value.totalHalaman && (
-              <Link href={tautan(filter.halaman + 1)} scroll={false} className={tombolHalaman}>
-                Berikutnya
-              </Link>
-            )}
-          </nav>
+          <Halaman halaman={filter.halaman} total={hasil.value.totalHalaman} kueri={parameter.toString()} />
         </>
       )}
     </div>
