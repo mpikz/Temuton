@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import Image from "next/image";
-import Link from "next/link";
 import { Footer } from "@/components/Footer";
+import { LogoAtas } from "@/components/LogoTemuton";
 import { Melebar } from "@/components/Melebar";
 import { MenuSamping } from "@/components/menu/MenuSamping";
 import "./globals.css";
@@ -31,9 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <MenuSamping />
         <Melebar />
-        <Link href="/" className="absolute top-3 right-(--tepi) z-20 rounded-kartu md:top-5">
-          <Image src="/logo-temuton.png" alt="Temuton, ke Beranda" width={900} height={230} sizes="(min-width: 768px) 176px, 112px" className="h-auto w-28 md:w-44" priority />
-        </Link>
+        <LogoAtas />
         <main id="konten" className="min-h-dvh md:pl-(--lebar-menu)">
           {children}
         </main>
