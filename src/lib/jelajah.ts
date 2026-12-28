@@ -13,6 +13,7 @@ export const NEGARA = [
   ["KR", "Korea Selatan"],
   ["JP", "Jepang"],
   ["CN", "Tiongkok"],
+  ["PH", "Filipina"],
   ["IN", "India"],
   ["TH", "Thailand"],
   ["MY", "Malaysia"],
