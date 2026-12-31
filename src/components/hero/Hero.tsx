@@ -90,11 +90,10 @@ export function Hero({ daftar }: { daftar: FilmHero[] }) {
       const cair = !reduksi && termuat(dari) && termuat(ke) ? cairUntuk(layar) : null;
 
       transisi.current = gsap.timeline().to(lain("data-teks"), { autoAlpha: 0, duration: reduksi ? 0.1 : 0.3 });
-      if (cair) {
+      if (cair && cair.siapkan(dari!, ke!)) {
         const zoom = (i: number) => Number(gsap.getProperty(q(`[data-zoom="${i}"]`)[0], "scaleX"));
         const jalan = { maju: 0 };
         const lukis = () => cair.gambar(jalan.maju, zoom(asal), zoom(index));
-        cair.siapkan(dari!, ke!);
         lukis();
         // Kanvas menutup backdrop, lalu gambar di bawahnya langsung ditukar.
         gsap.set(layar, { autoAlpha: 1 });

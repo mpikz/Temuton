@@ -48,7 +48,7 @@ void main() {
 }`;
 
 export type Cair = {
-  siapkan(dari: HTMLImageElement, ke: HTMLImageElement): void;
+  siapkan(dari: HTMLImageElement, ke: HTMLImageElement): boolean;
   gambar(maju: number, zoomDari: number, zoomKe: number): void;
 };
 
@@ -96,17 +96,23 @@ function buat(el: HTMLCanvasElement): Cair | null {
 
   return {
     siapkan(dari, ke) {
-      const rapat = Math.min(window.devicePixelRatio, 1.5);
-      el.width = Math.round(el.clientWidth * rapat);
-      el.height = Math.round(el.clientHeight * rapat);
-      gl.viewport(0, 0, el.width, el.height);
-      gl.uniform2f(u("kanvas"), el.width, el.height);
-      [dari, ke].forEach((img, unit) => {
-        gl.activeTexture(gl.TEXTURE0 + unit);
-        gl.bindTexture(gl.TEXTURE_2D, tekstur[unit]);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
-        gl.uniform2f(u(unit ? "ukuranKe" : "ukuranDari"), img.naturalWidth, img.naturalHeight);
-      });
+      try {
+        const rapat = Math.min(window.devicePixelRatio, 1.5);
+        el.width = Math.round(el.clientWidth * rapat);
+        el.height = Math.round(el.clientHeight * rapat);
+        gl.viewport(0, 0, el.width, el.height);
+        gl.uniform2f(u("kanvas"), el.width, el.height);
+        [dari, ke].forEach((img, unit) => {
+          gl.activeTexture(gl.TEXTURE0 + unit);
+          gl.bindTexture(gl.TEXTURE_2D, tekstur[unit]);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+          gl.uniform2f(u(unit ? "ukuranKe" : "ukuranDari"), img.naturalWidth, img.naturalHeight);
+        });
+        return true;
+      } catch {
+        // Gambar lintas-domain tanpa header CORS tidak bisa dibaca WebGL; kembali ke pudar biasa.
+        return false;
+      }
     },
     gambar(m, zd, zk) {
       gl.uniform1f(maju, m);
