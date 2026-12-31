@@ -7,11 +7,10 @@ const nextConfig: NextConfig = {
   // Bukti izin (maks. 8 MB) dikirim lewat Server Action.
   experimental: { serverActions: { bodySizeLimit: "9mb" } },
   images: {
-    // Gambar TMDB dilayani lewat domain sendiri (/_next/image): format modern,
-    // ukuran sesuai layar, dan tidak bergantung pada akses pengunjung ke TMDB.
+    // Gambar TMDB sudah tersedia dalam ukuran tepat (w185/w300/w500/w1280) langsung dari CDN TMDB,
+    // sehingga tidak menghabiskan kuota Image Optimization Vercel Hobby dan tidak pernah gagal/402.
+    unoptimized: true,
     remotePatterns: [{ protocol: "https", hostname: "image.tmdb.org", pathname: "/t/p/**" }],
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 60 * 60 * 24,
   },
 };
 

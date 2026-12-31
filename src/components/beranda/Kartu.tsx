@@ -37,6 +37,7 @@ export function useStatus(j: JudulKartu) {
 export function Kartu({ judul: j, polos }: { judul: JudulKartu; polos?: boolean }) {
   const { status, ambilStatus } = useStatus(j);
   const { ref: scope, sorot: miring, gerak } = useMiring<HTMLAnchorElement>();
+  const [gagalGambar, setGagalGambar] = useState(false);
 
   const sorot = (ya: boolean) => {
     miring(ya);
@@ -69,15 +70,20 @@ export function Kartu({ judul: j, polos }: { judul: JudulKartu; polos?: boolean 
       onPointerMove={gerak}
       onBlur={() => sorot(false)}
     >
-      {gambar && (
+      {gambar && !gagalGambar ? (
         <Image
           data-gambar
           src={gambarTmdb(gambar, "w500")}
           alt=""
           fill
           sizes="(min-width: 1280px) 220px, (min-width: 768px) 190px, 128px"
+          onError={() => setGagalGambar(true)}
           className="object-cover"
         />
+      ) : (
+        <span className="grid size-full place-content-center p-3 text-center text-sm font-semibold text-teks-2">
+          {j.judul}
+        </span>
       )}
       <span
         data-kilau
